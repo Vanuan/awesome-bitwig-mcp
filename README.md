@@ -15,6 +15,7 @@ Bitwig Studio exposes a Controller API that runs inside the host. The projects b
 - [Embedded MCP servers](#embedded-mcp-servers)
 - [OSC and alternative transports](#osc-and-alternative-transports)
 - [Early and experimental projects](#early-and-experimental-projects)
+- [In-depth reviews](#in-depth-reviews)
 - [Port notes](#port-notes)
 - [Related resources](#related-resources)
 
@@ -65,6 +66,30 @@ Public drum-machine and DSP-focused Bitwig MCP servers are still scarce. The ref
 - [bitwig-claude](https://github.com/sebbekarlsson/bitwig-claude) - Early Python MCP experiment for Bitwig (MIT).
 - [bitwig-gemini-mcp](https://github.com/bedri/bitwig-gemini-mcp) - Small experimental JavaScript MCP project (no license detected).
 
+## In-depth reviews
+
+Detailed per-project reviews list the specific MCP tools, transport and architecture, safety behavior, limitations, and relevance to a shared Bitwig MCP profile. See the [reviews index](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/README.md) for the full table and review method.
+
+- [bitwig-mcp-rs](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/bitwig-mcp-rs.md) - Rust full-DAW server with a bundled extension and optional OSC; tool inventory, resources, prompts, and limits.
+- [bitwig-agent](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/bitwig-agent.md) - Python/Java project editor with Grid, modulator, Sampler, and arrangement access; profiles, verification outcomes, and tool list.
+- [agent-bridge-for-bitwig](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/agent-bridge-for-bitwig.md) - Strict-schema, read-back-verified writes with stable track IDs; full 24-tool inventory.
+- [bitwig-control-deck](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/bitwig-control-deck.md) - Read-back-verified bridge with browser, preset, sample, automation, and remote-control tools; all 41 tools.
+- [LogicCuteGuy/bitwig-mcp](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/logiccuteguy-bitwig-mcp.md) - Internal-model and reflection access, offline render, plugin state, and crash recovery; documented tools and caveats.
+- [openwig](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/openwig.md) - Patchbay mod with deep Grid, pad, sampler, routing, and render access; MCP dispatchers and bridge-method coverage.
+- [bitwig-api-mcp](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/bitwig-api-mcp.md) - 192-tool inventory with offline evidence, quarantine, and safety apparatus; full grouped tool catalog.
+- [maestro-bridge](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/maestro-bridge.md) - 166 atomic `verb_noun` tools with error/event taxonomies and audio-probe verification.
+- [bitwig-claude-connector](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/bitwig-claude-connector.md) - Broad OSC songwriting, mixing, mastering, measurement, and Grid workflow; count discrepancy and tool list.
+- [WeModulate/bitwig-mcp-server](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/wemodulate-bitwig-mcp-server.md) - Minimal DrivenByMoss OSC server; all 11 tools, resources, and prompts.
+- [daw-mcp](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/daw-mcp.md) - Cross-DAW Bitwig/Ableton Clip Launcher MIDI editing; all 19 batch-oriented tools.
+- [beat-twin](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/beat-twin.md) - Policy-gated orchestration bridge with original 57 tools plus newer groups and optional discovery.
+- [MixBridge](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/mixbridge.md) - Measurement-first mixing with LUFS/true-peak analysis, guarded edits, and rollback journal; all 27 tools.
+- [WigAI](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/wigai.md) - Archived embedded MCP extension; exact 15-tool registration and validation behavior.
+- [March7-code/Bitwig-mcp](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/march7-code-bitwig-mcp.md) - Embedded Streamable HTTP server with launcher/arranger note tools and piano-roll images; all 27 tools.
+- [CurePortal/bitwig-bridge](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/cureportal-bitwig-bridge.md) - Virtual-MIDI SysEx bridge and thin MCP wrapper; named tools and full command set.
+- [sebbekarlsson/bitwig-claude](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/sebbekarlsson-bitwig-claude.md) - Minimal three-tool arranger-writing project and its API workaround.
+- [bedri/bitwig-gemini-mcp](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/bedri-bitwig-gemini-mcp.md) - Minimal OSC transport/track/scene controller; all 14 tools.
+- [dadavibe/dada-vibe-connector](https://github.com/Vanuan/awesome-bitwig-mcp/blob/main/reviews/dadavibe-dada-vibe-connector.md) - Commercial multi-DAW connector with an open-source dispatcher wrapper and MCP manifest.
+
 ## Port notes
 
 Several projects use the same localhost ports by default; configure distinct ports before enabling more than one Bitwig extension. `8417` is used by `bitwig-mcp-rs` and `LogicCuteGuy/bitwig-mcp`; `8182` by `daw-mcp`'s Ableton extension (its Bitwig extension uses `8181`) and DrumsMCP's Bitwig extension; `61169` by `WigAI` and `March7-code/Bitwig-mcp`; and `8765` by `bitwig-claude-connector` (request port) and `CurePortal/bitwig-bridge` (HTTP/WS API).
@@ -73,11 +98,12 @@ Several projects use the same localhost ports by default; configure distinct por
 
 - [Model Context Protocol](https://modelcontextprotocol.io/) - The open protocol these servers implement.
 - [Bitwig Studio](https://www.bitwig.com/) - The host application; Controller API documentation ships with Bitwig.
-- [DrivenByMoss](https://www.mossgrabers.de/Software/Bitwig/Bitwig.html) - Controller extension with an OSC backend used by several projects.
+- [DrivenByMoss](https://www.mossgraves.de/Software/Bitwig/Bitwig.html) - Controller extension with an OSC backend used by several projects.
+- [DAW MCP Specification](https://github.com/Vanuan/daw-mcp-specification) - Shared `bitwig-mcp-core/v0` profile, extension tool catalog, cross-project support matrix, and conformance fixture format.
 - [MCP specification](https://github.com/modelcontextprotocol/modelcontextprotocol) - Specification and SDK links.
 
 ## Contributing
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), keep entries factual, and follow the existing format: `- [Name](url) - Description.`
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), keep entries factual, and follow the existing format: `- [Name](url) - Description.` Detailed project reviews live in the `reviews/` directory.
 
 Licensed under MIT; see [LICENSE](LICENSE). Listed projects retain their own licenses.

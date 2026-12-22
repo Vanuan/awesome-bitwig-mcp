@@ -34,6 +34,10 @@ Guidelines:
 
 If a project's default localhost port collides with another listed project, mention it in its entry and add or update the `Port notes` section.
 
+## In-depth reviews
+
+In-depth reviews live under `reviews/` with one Markdown file per project. Follow the existing template: metadata (repository, language, license, transport, status), architecture, exact MCP tool list grouped by area, safety/verification behavior, limits and caveats, relevance to a shared Bitwig MCP profile, and sources. Reviews are source/documentation-based snapshots; record the review date and do not claim live validation unless it was actually performed. Update `reviews/README.md` and link the review from the root `README.md`.
+
 ## License
 
 By contributing, you agree that your contributions are licensed under the repository's MIT license.
