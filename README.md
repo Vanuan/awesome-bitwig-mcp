@@ -29,7 +29,7 @@ Bitwig Studio exposes a Controller API that runs inside the host. The projects b
 
 ## Grid, modulators, and deep project access
 
-- [bitwig-agent](https://github.com/BANANASJIM/bitwig-agent) - Python CLI/MCP server (`bitwig-agent-mcp`) plus Java extension (`:61172`) with project editing, arrangement, mixing, rendering, audio analysis, The Grid patch authoring, and modulators; version-gated private access uses exact host JAR SHA-256 checks (MIT; experimental).
+- [bitwig-agent](https://github.com/BANANASJIM/bitwig-agent) - Python CLI/MCP server (`bitwig-agent-mcp`) plus Java extension (`:61172`) with project editing, arrangement, mixing, rendering, audio analysis, The Grid patch authoring, and modulators; version-gated private access uses exact host JAR SHA-256 checks to expose the live project file (`document.filePath`/`app.projectsRoot`), while other file operations take explicit absolute paths (MIT; experimental).
 - [openwig](https://github.com/Axyom/openwig) - Patchbay mod that embeds an MCP server at `http://127.0.0.1:7779/mcp` with token auth for direct project, automation, Grid, routing, and export/render access, plus opt-in tools that build and install new mods (GPL-3.0; Windows x64 and Bitwig 6.1.7 only; early alpha).
 
 ## Read-back verification and focused tools
