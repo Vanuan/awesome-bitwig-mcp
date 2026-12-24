@@ -12,6 +12,7 @@ Bitwig Studio exposes a Controller API that runs inside the host. The projects b
 - [Clip Launcher, arrangement, and orchestration](#clip-launcher-arrangement-and-orchestration)
 - [Mixing, measurement, and audio analysis](#mixing-measurement-and-audio-analysis)
 - [Drum machine and DSP](#drum-machine-and-dsp)
+- [Vocal alignment and voice](#vocal-alignment-and-voice)
 - [Embedded MCP servers](#embedded-mcp-servers)
 - [OSC and alternative transports](#osc-and-alternative-transports)
 - [Early and experimental projects](#early-and-experimental-projects)
@@ -48,7 +49,11 @@ Bitwig Studio exposes a Controller API that runs inside the host. The projects b
 
 ## Drum machine and DSP
 
-Public drum-machine and DSP-focused Bitwig MCP servers are still scarce. The reference implementation in this workspace (DrumsMCP: kit-specific pad resolution, step-grid ASCII grammar, `.bwmcp`, snapshots, and CPU DSP) is not yet published; contributions are welcome.
+Public drum-machine and DSP-focused Bitwig MCP servers are still scarce. The reference DrumsMCP implementation is now published as separate repositories: [bitwig-mcp-backend](https://github.com/Vanuan/bitwig-mcp-backend) (bridge extension), [drum-mcp](https://github.com/Vanuan/bitwig-drum-mcp) (kit-specific pad resolution, step-grid ASCII grammar, `.bwmcp`, snapshots, and CPU DSP), [voice-mcp](https://github.com/Vanuan/bitwig-voice-mcp) (two-take vocal alignment), and [bitwig-core-mcp](https://github.com/Vanuan/bitwig-core-mcp) (shared core client and tools); entries are listed under OSC and alternative transports, Vocal alignment and voice, and Early and experimental projects. Contributions are welcome.
+
+## Vocal alignment and voice
+
+- [voice-mcp](https://github.com/Vanuan/bitwig-voice-mcp) - Python stdio FastMCP server for two-take vocal alignment: measures global offset and phrase drift, builds sparse warp anchors, and emits `.bwmcp` audio-warp clips (or pitch-preserving WSOLA WAV) for Bitwig import, using live project tempo when the bridge is reachable (no license detected; experimental).
 
 ## Embedded MCP servers
 
@@ -57,14 +62,17 @@ Public drum-machine and DSP-focused Bitwig MCP servers are still scarce. The ref
 
 ## OSC and alternative transports
 
-- [bitwig-mcp-server](https://github.com/WeModulate/bitwig-mcp-server) - Python MCP server using DrivenByMoss OSC (`:8000`/`:9000`) for transport, mixer, device parameters, and project information (MIT; earlier work in progress).
 - [bitwig-bridge](https://github.com/CurePortal/bitwig-bridge) - Node daemon, controller script, and stdio MCP wrapper that tunnel JSON-RPC over virtual MIDI SysEx, with an HTTP/WebSocket API on `:8765` (no license detected; Linux `snd-virmidi` prototype).
+- [bitwig-mcp-backend](https://github.com/Vanuan/bitwig-mcp-backend) - Java Bitwig Studio 5.2 controller extension (DrumsMCP Bridge) serving a stateless localhost JSON HTTP API on `:8182` for transport, tracks, scenes, Drum Machine pads, clip grids, `.bwmcp` import, and version-gated 5.2 reflection endpoints (no license detected; experimental).
+- [bitwig-mcp-server](https://github.com/WeModulate/bitwig-mcp-server) - Python MCP server using DrivenByMoss OSC (`:8000`/`:9000`) for transport, mixer, device parameters, and project information (MIT; earlier work in progress).
 
 ## Early and experimental projects
 
 - [dada-vibe-connector](https://github.com/dadavibe/dada-vibe-connector) - Local MCP server covering eight DAWs including Bitwig on macOS and Windows (license not OSI-standard; minimal public documentation).
 - [bitwig-claude](https://github.com/sebbekarlsson/bitwig-claude) - Early Python MCP experiment for Bitwig (MIT).
+- [bitwig-core-mcp](https://github.com/Vanuan/bitwig-core-mcp) - Python stdio FastMCP server and reusable client for the generic `bitwig-mcp-core/v0` subset (session, transport, tracks, scenes, clip slots/notes, devices) over the DrumsMCP bridge HTTP API (`:8182`), with profile-gated Bitwig 5.2 reflection tools for Arrangement clips, audio events, and clip containers plus realtime PipeWire/Pulse monitor-capture WAV rendering (no license detected; experimental).
 - [bitwig-gemini-mcp](https://github.com/bedri/bitwig-gemini-mcp) - Small experimental JavaScript MCP project (no license detected).
+- [drum-mcp](https://github.com/Vanuan/bitwig-drum-mcp) - Python stdio FastMCP server for Bitwig Drum Machine control — kit-specific pad resolution, step-grid ASCII grammar, `.bwmcp` clips, snapshots, and micro-timing edits — plus CPU DSP tools for drum-pattern extraction, audio analysis, and sample matching (no license detected; experimental).
 
 ## In-depth reviews
 
